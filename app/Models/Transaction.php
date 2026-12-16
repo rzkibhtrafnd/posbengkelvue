@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\PaymentMethod;
 use App\Enums\TransactionStatus;
-use App\Services\CacheVersionService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +18,7 @@ class Transaction extends Model
         'invoice_number',
         'transaction_date',
         'user_id',
+        'cashier_session_id',
         'customer_id',
         'vehicle_id',
         'mechanic_id',
@@ -71,13 +72,13 @@ class Transaction extends Model
         return $this->hasMany(TransactionItem::class);
     }
 
-    public function scopeFilter($query, array $filters)
+    public function scopeFilter(Builder $query, array $filters): Builder
     {
         $query->when($filters['search'] ?? null, function ($query, $search) {
             $query->where(function ($query) use ($search) {
-                $query->where('invoice_number', 'like', '%' . $search . '%')
-                    ->orWhere('customer_name', 'like', '%' . $search . '%')
-                    ->orWhere('vehicle_plate_number', 'like', '%' . $search . '%');
+                $query->where('invoice_number', 'like', '%'.$search.'%')
+                    ->orWhere('customer_name', 'like', '%'.$search.'%')
+                    ->orWhere('vehicle_plate_number', 'like', '%'.$search.'%');
             });
         });
 
@@ -86,5 +87,17 @@ class Transaction extends Model
         });
 
         return $query;
+    }
+
+    public function cashierSession(): BelongsTo
+    {
+        return $this->belongsTo(CashierSession::class);
+    }
+
+    public function scopeCashSalesForSession(Builder $query, int $sessionId): Builder
+    {
+        return $query
+            ->where('cashier_session_id', $sessionId)
+            ->where('payment_method', PaymentMethod::CASH);
     }
 }

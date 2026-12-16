@@ -26,7 +26,7 @@ class TransactionController extends Controller
 
     public function index(Request $request): Response
     {
-        $this->authorizeRead($request);
+        $this->authorize('viewAny', Transaction::class);
 
         $filters = $request->only(['search', 'date', 'per_page']);
         $cashierId = $request->user()?->role === UserRole::KASIR
@@ -41,9 +41,20 @@ class TransactionController extends Controller
         return Inertia::render('Transactions/Index', compact('transactions', 'filters'));
     }
 
-    public function create(Request $request): Response
+    public function create(Request $request): Response|RedirectResponse
     {
-        $this->authorizeRead($request);
+        $this->authorize('create', Transaction::class);
+
+        $cashierSession = null;
+        if ($request->user()->role === UserRole::KASIR) {
+            $cashierSession = $this->transactionService->getActiveCashierSession($request->user());
+
+            if ($cashierSession === null) {
+                return redirect()
+                    ->route('kasir.cashier-sessions.create')
+                    ->with('error', 'Buka sesi kasir sebelum memproses transaksi.');
+            }
+        }
 
         $products = Product::with('category')->orderBy('name')->get();
         $categories = Category::orderBy('name')->get();
@@ -51,12 +62,19 @@ class TransactionController extends Controller
         $mechanics = Mechanic::orderBy('name')->get();
         $banks = Setting::query()->first(['banks'])?->banks ?? [];
 
-        return Inertia::render('Transactions/Create', compact('products', 'categories', 'vehicles', 'mechanics', 'banks'));
+        return Inertia::render('Transactions/Create', compact(
+            'products',
+            'categories',
+            'vehicles',
+            'mechanics',
+            'banks',
+            'cashierSession',
+        ));
     }
 
     public function store(TransactionRequest $request): RedirectResponse
     {
-        $this->authorizeRead($request);
+        $this->authorize('create', Transaction::class);
 
         try {
             $transaction = $this->transactionService->createTransaction($request->validated());
@@ -74,7 +92,7 @@ class TransactionController extends Controller
 
     public function show(Request $request, Transaction $transaction): Response
     {
-        $this->authorizeTransactionRead($request, $transaction);
+        $this->authorize('view', $transaction);
 
         $transaction = $this->transactionService->getTransactionDetails($transaction);
 
@@ -83,7 +101,7 @@ class TransactionController extends Controller
 
     public function edit(Transaction $transaction): Response
     {
-        $this->authorizeAdmin();
+        $this->authorize('update', $transaction);
 
         $products = Product::with('category')->orderBy('name')->get();
         $categories = Category::orderBy('name')->get();
@@ -116,7 +134,7 @@ class TransactionController extends Controller
 
     public function update(TransactionRequest $request, Transaction $transaction): RedirectResponse
     {
-        $this->authorizeAdmin();
+        $this->authorize('update', $transaction);
 
         try {
             $this->transactionService->updateTransaction($transaction, $request->validated());
@@ -131,7 +149,7 @@ class TransactionController extends Controller
 
     public function destroy(Transaction $transaction): RedirectResponse
     {
-        $this->authorizeAdmin();
+        $this->authorize('delete', $transaction);
 
         $this->transactionService->deleteTransaction($transaction);
 
@@ -142,7 +160,7 @@ class TransactionController extends Controller
 
     public function invoice(Request $request, Transaction $transaction): Response
     {
-        $this->authorizeTransactionRead($request, $transaction);
+        $this->authorize('view', $transaction);
 
         $transaction = $this->transactionService->getTransactionDetails($transaction);
         $setting = Setting::query()->first(['name', 'email', 'phone', 'address', 'banks']);
@@ -155,24 +173,5 @@ class TransactionController extends Controller
         ];
 
         return Inertia::render('Transactions/Invoice', compact('transaction', 'workshop'));
-    }
-
-    private function authorizeRead(Request $request): void
-    {
-        abort_unless(in_array($request->user()?->role, [UserRole::ADMIN, UserRole::KASIR], true), 403, 'Akses ditolak.');
-    }
-
-    private function authorizeTransactionRead(Request $request, Transaction $transaction): void
-    {
-        $this->authorizeRead($request);
-
-        if ($request->user()?->role === UserRole::KASIR) {
-            abort_unless((int) $transaction->user_id === (int) $request->user()->id, 404);
-        }
-    }
-
-    private function authorizeAdmin(): void
-    {
-        abort_unless(request()->user()?->role === UserRole::ADMIN, 403, 'Akses ditolak.');
     }
 }

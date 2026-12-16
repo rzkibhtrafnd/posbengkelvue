@@ -22,3 +22,24 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Testing & Static Analysis Caches
+.phpunit.result.cache
+.phpstan.cache
+.pint.cache
+.pest/
+build/
+coverage/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+
+AGENTS.md
+

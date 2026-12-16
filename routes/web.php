@@ -5,7 +5,9 @@ use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MechanicController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\ShiftController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\CashierSessionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -36,6 +38,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('categories', CategoryController::class);
         Route::resource('products', ProductController::class);
         Route::resource('mechanics', MechanicController::class);
+        Route::resource('shifts', ShiftController::class)->except(['show']);
+        Route::get('cashier-sessions', [CashierSessionController::class, 'index'])->name('cashier-sessions.index');
+        Route::get('cashier-sessions/{cashierSession}', [CashierSessionController::class, 'show'])->name('cashier-sessions.show');
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
         Route::resource('vehicles', VehicleController::class);
@@ -45,6 +50,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::prefix('kasir')->name('kasir.')->middleware('role:kasir')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'cashier'])->name('dashboard');
+        Route::resource('cashier-sessions', CashierSessionController::class)->except(['destroy', 'show']);
         Route::get('/products', [ProductController::class, 'index'])->name('products.index');
         Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
         Route::get('/vehicles', [VehicleController::class, 'index'])->name('vehicles.index');

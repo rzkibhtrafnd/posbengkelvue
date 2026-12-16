@@ -36,7 +36,7 @@ const dashboardHref = computed(() => {
                 </a>
             </li>
 
-            <li v-for="(item, index) in items" :key="`${item.label}-${index}`">
+            <li v-for="(item, index) in items" :key="`${item.label}-${item.url ?? 'current'}`">
                 <div class="flex items-center">
                     <i class="fa-solid fa-chevron-right mx-2 text-[9px] text-slate-300"></i>
                     <Link

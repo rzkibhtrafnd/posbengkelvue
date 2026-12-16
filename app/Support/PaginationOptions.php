@@ -3,7 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class PaginationOptions
 {
@@ -11,10 +11,14 @@ class PaginationOptions
 
     public static function perPage(Request $request): int
     {
-        $validated = $request->validate([
-            'per_page' => ['sometimes', 'integer', Rule::in(self::PER_PAGE)],
-        ]);
+        $perPage = filter_var($request->query('per_page'), FILTER_VALIDATE_INT);
 
-        return (int) ($validated['per_page'] ?? self::PER_PAGE[0]);
+        if ($request->query->has('per_page') && ! in_array($perPage, self::PER_PAGE, true)) {
+            throw ValidationException::withMessages([
+                'per_page' => 'Ukuran halaman yang dipilih tidak valid.',
+            ]);
+        }
+
+        return $perPage ?: self::PER_PAGE[0];
     }
 }

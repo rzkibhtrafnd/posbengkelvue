@@ -5,9 +5,12 @@ namespace App\Services;
 use App\Enums\PaymentMethod;
 use App\Enums\ProductType;
 use App\Enums\TransactionStatus;
+use App\Enums\UserRole;
+use App\Models\CashierSession;
 use App\Models\Mechanic;
 use App\Models\Product;
 use App\Models\Transaction;
+use App\Models\User;
 use App\Models\Vehicle;
 use App\Observers\ActivityLogObserver;
 use Exception;
@@ -33,7 +36,17 @@ class TransactionService
 
     public function getTransactionDetails(Transaction $transaction): Transaction
     {
-        return $transaction->load('items');
+        return $transaction->load('items.product.category');
+    }
+
+    public function getActiveCashierSession(User $user): ?CashierSession
+    {
+        return CashierSession::query()
+            ->where('user_id', $user->id)
+            ->open()
+            ->with('shift:id,name')
+            ->latest('opened_at')
+            ->first();
     }
 
     public function generateInvoiceNumber(): string
@@ -62,6 +75,19 @@ class TransactionService
                 ? Mechanic::find($data['mechanic_id'])
                 : null;
             $user = Auth::user();
+            $cashierSession = null;
+            if ($user->role === UserRole::KASIR) {
+                $cashierSession = CashierSession::query()
+                    ->where('user_id', $user->id)
+                    ->open()
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($cashierSession === null) {
+                    throw new \RuntimeException('Buka sesi kasir sebelum memproses transaksi.');
+                }
+            }
+
             $paymentMethod = PaymentMethod::from($data['payment_method'] ?? PaymentMethod::CASH->value);
             $payAmount = $paymentMethod === PaymentMethod::CASH
                 ? $data['pay_amount']
@@ -74,6 +100,7 @@ class TransactionService
                 'invoice_number' => $this->generateInvoiceNumber(),
                 'transaction_date' => now(),
                 'user_id' => $user->id,
+                'cashier_session_id' => $cashierSession?->id,
                 'customer_id' => $vehicle?->customer_id,
                 'vehicle_id' => $vehicle?->id,
                 'mechanic_id' => $mechanic?->id,
@@ -105,7 +132,7 @@ class TransactionService
     public function updateTransaction(Transaction $transaction, array $data): Transaction
     {
         return ActivityLogObserver::withoutLogging(fn () => DB::transaction(function () use ($transaction, $data) {
-            $transaction = Transaction::query()->lockForUpdate()->findOrFail($transaction->id);
+            $transaction = Transaction::query()->with('items')->lockForUpdate()->findOrFail($transaction->id);
             $previousSnapshot = $this->activityLogService->getTransactionSnapshot($transaction);
 
             foreach ($transaction->items as $item) {
@@ -159,7 +186,7 @@ class TransactionService
     public function deleteTransaction(Transaction $transaction): void
     {
         ActivityLogObserver::withoutLogging(fn () => DB::transaction(function () use ($transaction) {
-            $transaction = Transaction::query()->lockForUpdate()->findOrFail($transaction->id);
+            $transaction = Transaction::query()->with('items')->lockForUpdate()->findOrFail($transaction->id);
             $previousSnapshot = $this->activityLogService->getTransactionSnapshot($transaction);
 
             foreach ($transaction->items as $item) {

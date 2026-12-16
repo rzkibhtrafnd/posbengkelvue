@@ -10,6 +10,10 @@ const props = defineProps({
         type: String,
         required: true,
     },
+    routeParams: {
+        type: Object,
+        default: () => ({}),
+    },
     filters: {
         type: Object,
         default: () => ({}),
@@ -20,7 +24,7 @@ const pageSizes = [10, 25, 50, 100];
 
 function changePageSize(event) {
     router.get(
-        route(props.routeName),
+        route(props.routeName, props.routeParams),
         {
             ...props.filters,
             per_page: Number(event.target.value),
@@ -67,7 +71,7 @@ function changePageSize(event) {
         </div>
 
         <nav class="flex flex-wrap items-center justify-start gap-1 sm:justify-end" aria-label="Pagination">
-            <template v-for="(link, index) in paginator.links" :key="index">
+            <template v-for="link in paginator.links" :key="`${link.label}-${link.url ?? 'disabled'}`">
                 <Link
                     v-if="link.url"
                     :href="link.url"
@@ -77,13 +81,11 @@ function changePageSize(event) {
                         ? 'border-blue-600 bg-blue-600 text-white'
                         : 'border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700'"
                     :aria-current="link.active ? 'page' : undefined"
-                    v-html="link.label"
-                />
+                >{{ link.label.replace(/&laquo;|&raquo;/g, (entity) => entity === '&laquo;' ? '«' : '»') }}</Link>
                 <span
                     v-else
                     class="inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-3 text-xs font-medium text-slate-300"
-                    v-html="link.label"
-                />
+                >{{ link.label.replace(/&laquo;|&raquo;/g, (entity) => entity === '&laquo;' ? '«' : '»') }}</span>
             </template>
         </nav>
     </div>

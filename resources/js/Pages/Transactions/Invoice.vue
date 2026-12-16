@@ -104,7 +104,7 @@ onMounted(() => window.print());
 
             <section v-if="isBankTransfer" class="receipt-bank-details">
                 <p class="section-label">Informasi Transfer Bank</p>
-                <article v-for="(bank, index) in banks" :key="`${bank.bank_name}-${bank.bank_account_number}-${index}`" class="bank-account">
+                <article v-for="bank in banks" :key="`${bank.bank_name}-${bank.bank_account_number}-${bank.bank_account_holder}`" class="bank-account">
                     <p class="bank-name">{{ bank.bank_name }}</p>
                     <p class="bank-number">{{ bank.bank_account_number }}</p>
                     <p>a.n. {{ bank.bank_account_holder }}</p>

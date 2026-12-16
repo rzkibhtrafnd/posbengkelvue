@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
                     <div v-if="form.banks.length" class="space-y-4">
                         <div
                             v-for="(bank, index) in form.banks"
-                            :key="index"
+                            :key="`${bank.bank_name}-${bank.bank_account_number}-${bank.bank_account_holder}`"
                             class="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
                         >
                             <div class="mb-3 flex items-center justify-between">

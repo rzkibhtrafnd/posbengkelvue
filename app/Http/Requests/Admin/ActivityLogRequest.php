@@ -25,6 +25,7 @@ class ActivityLogRequest extends FormRequest
             'actor_role' => ['nullable', Rule::in(['admin', 'kasir'])],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
+            'per_page' => ['sometimes', 'integer', Rule::in([10, 25, 50, 100])],
         ];
     }
 }

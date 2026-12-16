@@ -26,10 +26,12 @@ const hasTransactionRoutes = computed(() => {
 });
 const hasAdminMechanicsRoute = computed(() => route().has('admin.mechanics.index'));
 const hasAdminCategoriesRoute = computed(() => route().has('admin.categories.index'));
+const hasAdminShiftsRoute = computed(() => route().has('admin.shifts.index'));
 const hasAdminSettingsRoute = computed(() => route().has('admin.settings.edit'));
 const hasProfileRoute = computed(() => route().has('profile.edit'));
 const hasProductRoute = computed(() => route().has(isAdmin.value ? 'admin.products.index' : 'kasir.products.index'));
 const hasVehicleRoute = computed(() => route().has(isAdmin.value ? 'admin.vehicles.index' : 'kasir.vehicles.index'));
+const hasCashierSessionRoute = computed(() => route().has(isAdmin.value ? 'admin.cashier-sessions.index' : 'kasir.cashier-sessions.index'));
 
 const isRouteActive = (pattern) => {
     return route().current(pattern);
@@ -107,7 +109,7 @@ const isRouteActive = (pattern) => {
 
                 <details
                     v-if="hasTransactionRoutes"
-                    :open="isRouteActive('*.transactions.*')"
+                    :open="isRouteActive('*.transactions.*') || isRouteActive('*.cashier-sessions.*')"
                     class="group"
                 >
                     <summary
@@ -170,18 +172,40 @@ const isRouteActive = (pattern) => {
                     ></i>
                     <span v-show="!sidebarMinimized" class="whitespace-nowrap">Riwayat Transaksi</span>
                 </Link>
+
+                <Link
+                    v-if="hasCashierSessionRoute"
+                    :href="route(isAdmin ? 'admin.cashier-sessions.index' : 'kasir.cashier-sessions.index')"
+                    title="Sesi Kasir"
+                    class="flex items-center py-3 text-sm font-bold rounded-xl transition-colors duration-200 group"
+                    :class="[
+                        isRouteActive('*.cashier-sessions.*')
+                            ? 'border border-transparent bg-blue-600 text-white shadow-sm'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white',
+                        sidebarMinimized ? 'justify-center px-0' : 'px-4'
+                    ]"
+                >
+                    <i
+                        class="fa-solid fa-clock-rotate-left transition-colors"
+                        :class="[
+                            isRouteActive('*.cashier-sessions.*') ? 'text-white' : 'text-slate-400 group-hover:text-white',
+                            sidebarMinimized ? 'text-xl' : 'w-5 mr-3 text-lg'
+                        ]"
+                    ></i>
+                    <span v-show="!sidebarMinimized" class="whitespace-nowrap">Sesi Kasir</span>
+                </Link>
                     </div>
                 </details>
 
                 <details
-                    :open="isRouteActive('admin.users.*') || isRouteActive('admin.mechanics.*') || isRouteActive('admin.categories.*') || isRouteActive('*.products.*') || isRouteActive('*.vehicles.*')"
+                    :open="isRouteActive('admin.users.*') || isRouteActive('admin.mechanics.*') || isRouteActive('admin.categories.*') || isRouteActive('admin.shifts.*') || isRouteActive('*.products.*') || isRouteActive('*.vehicles.*')"
                     class="group"
                 >
                     <summary
                         title="Master Data"
                         class="flex cursor-pointer list-none items-center rounded-xl py-3 text-sm font-bold text-slate-300 transition-colors duration-200 hover:bg-slate-800 hover:text-white [&::-webkit-details-marker]:hidden"
                         :class="[
-                            isRouteActive('admin.users.*') || isRouteActive('admin.mechanics.*') || isRouteActive('admin.categories.*') || isRouteActive('*.products.*') || isRouteActive('*.vehicles.*')
+                            isRouteActive('admin.users.*') || isRouteActive('admin.mechanics.*') || isRouteActive('admin.categories.*') || isRouteActive('admin.shifts.*') || isRouteActive('*.products.*') || isRouteActive('*.vehicles.*')
                                 ? 'bg-slate-800 text-white'
                                 : '',
                             sidebarMinimized ? 'justify-center px-0' : 'px-4'
@@ -253,6 +277,23 @@ const isRouteActive = (pattern) => {
                             sidebarMinimized ? 'text-xl' : 'w-5 mr-3 text-lg'
                         ]"></i>
                         <span v-show="!sidebarMinimized" class="whitespace-nowrap">Kelola Kategori</span>
+                    </Link>
+
+                    <Link
+                        v-if="hasAdminShiftsRoute"
+                        :href="route('admin.shifts.index')"
+                        title="Kelola Shift"
+                        class="flex items-center py-3 text-sm font-bold rounded-xl transition-colors duration-200 group"
+                        :class="[
+                            isRouteActive('admin.shifts.*') ? 'border border-transparent bg-blue-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white',
+                            sidebarMinimized ? 'justify-center px-0' : 'px-4'
+                        ]"
+                    >
+                        <i class="fa-solid fa-clock transition-colors" :class="[
+                            isRouteActive('admin.shifts.*') ? 'text-white' : 'text-slate-400 group-hover:text-white',
+                            sidebarMinimized ? 'text-xl' : 'w-5 mr-3 text-lg'
+                        ]"></i>
+                        <span v-show="!sidebarMinimized" class="whitespace-nowrap">Kelola Shift</span>
                     </Link>
                 </template>
 

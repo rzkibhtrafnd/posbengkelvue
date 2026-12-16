@@ -12,6 +12,7 @@ const props = defineProps({
     vehicles: { type: Array, required: true },
     mechanics: { type: Array, required: true },
     banks: { type: Array, default: () => [] },
+    cashierSession: { type: Object, default: null },
     transaction: { type: Object, default: null },
     initialCart: { type: Array, default: () => [] },
 });
@@ -158,7 +159,18 @@ function submit() {
 
 <template>
     <form class="mt-4 grid grid-cols-1 items-start gap-6 font-sans lg:grid-cols-12" @submit.prevent="submit">
-        
+        <div
+            v-if="cashierSession"
+            class="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800 lg:col-span-12"
+        >
+            <i class="fa-solid fa-clock text-blue-600"></i>
+            <span>
+                Sesi aktif:
+                <strong>{{ cashierSession.shift?.name }}</strong>
+                · dimulai {{ new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(cashierSession.opened_at)) }}
+            </span>
+        </div>
+
         <!-- KOLOM KIRI: Katalog Barang & Select Unit (8/12) -->
         <div class="space-y-4 lg:col-span-7 xl:col-span-8">
             
@@ -397,7 +409,7 @@ function submit() {
                     <div v-if="banks.length" class="space-y-2">
                         <div
                             v-for="(bank, index) in banks"
-                            :key="`${bank.bank_name}-${bank.bank_account_number}-${index}`"
+                            :key="`${bank.bank_name}-${bank.bank_account_number}-${bank.bank_account_holder}`"
                             class="rounded-lg border border-blue-100 bg-white p-3 text-xs"
                         >
                             <p class="font-bold text-slate-800">{{ bank.bank_name }}</p>

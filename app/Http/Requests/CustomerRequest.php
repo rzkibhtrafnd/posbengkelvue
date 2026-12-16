@@ -12,10 +12,7 @@ class CustomerRequest extends FormRequest
     {
         $user = $this->user();
 
-        return $user !== null && (
-            $user->role === UserRole::ADMIN
-            || ($this->isMethod('GET') && $user->role === UserRole::KASIR)
-        );
+        return $user?->role === UserRole::ADMIN;
     }
 
     /**
@@ -24,8 +21,8 @@ class CustomerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'    => ['required_without:customer_id', 'nullable', 'string', 'max:255'],
-            'phone'   => ['nullable', 'string', 'max:20'],
+            'name' => ['required_without:customer_id', 'nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:500'],
         ];
     }

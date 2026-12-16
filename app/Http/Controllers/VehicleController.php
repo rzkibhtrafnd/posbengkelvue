@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\UserRole;
 use App\Http\Requests\CustomerRequest;
 use App\Http\Requests\VehicleRequest;
 use App\Models\Customer;
-use App\Services\CustomerService;
 use App\Models\Vehicle;
+use App\Services\CustomerService;
 use App\Services\VehicleService;
 use App\Support\PaginationOptions;
 use Illuminate\Http\RedirectResponse;
@@ -25,7 +24,7 @@ class VehicleController extends Controller
 
     public function index(Request $request): Response
     {
-        $this->authorizeRead($request);
+        $this->authorize('viewAny', Vehicle::class);
 
         $filters = $request->only(['search', 'brand', 'per_page']);
         $vehicles = $this->vehicleService->getFilteredVehicles(
@@ -40,15 +39,16 @@ class VehicleController extends Controller
 
     public function create(): Response
     {
-        $this->authorizeAdmin();
+        $this->authorize('create', Vehicle::class);
 
         $customers = Customer::orderBy('name')->get();
+
         return Inertia::render('Vehicles/Create', compact('customers'));
     }
 
     public function store(CustomerRequest $customerRequest, VehicleRequest $vehicleRequest): RedirectResponse
     {
-        $this->authorizeAdmin();
+        $this->authorize('create', Vehicle::class);
 
         $customerData = $customerRequest->validated();
         $vehicleData = $vehicleRequest->validated();
@@ -66,7 +66,7 @@ class VehicleController extends Controller
 
     public function show(Request $request, Vehicle $vehicle): Response
     {
-        $this->authorizeRead($request);
+        $this->authorize('view', $vehicle);
         $vehicle->load('customer');
 
         $serviceHistory = $vehicle->transactions()
@@ -80,16 +80,17 @@ class VehicleController extends Controller
 
     public function edit(Vehicle $vehicle): Response
     {
-        $this->authorizeAdmin();
+        $this->authorize('update', $vehicle);
 
         $vehicle->load('customer');
         $customers = Customer::orderBy('name')->get();
+
         return Inertia::render('Vehicles/Edit', compact('vehicle', 'customers'));
     }
 
     public function update(CustomerRequest $customerRequest, VehicleRequest $vehicleRequest, Vehicle $vehicle): RedirectResponse
     {
-        $this->authorizeAdmin();
+        $this->authorize('update', $vehicle);
 
         $customerData = $customerRequest->validated();
         $vehicleData = $vehicleRequest->validated();
@@ -107,19 +108,10 @@ class VehicleController extends Controller
 
     public function destroy(Vehicle $vehicle): RedirectResponse
     {
-        $this->authorizeAdmin();
+        $this->authorize('delete', $vehicle);
 
         $this->vehicleService->deleteVehicle($vehicle);
+
         return redirect()->route('admin.vehicles.index')->with('success', 'Data kendaraan berhasil dihapus.');
-    }
-
-    private function authorizeRead(Request $request): void
-    {
-        abort_unless(in_array($request->user()?->role, [UserRole::ADMIN, UserRole::KASIR], true), 403, 'Akses ditolak.');
-    }
-
-    private function authorizeAdmin(): void
-    {
-        abort_unless(request()->user()?->role === UserRole::ADMIN, 403, 'Akses ditolak.');
     }
 }

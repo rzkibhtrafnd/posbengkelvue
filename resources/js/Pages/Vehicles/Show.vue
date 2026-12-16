@@ -201,7 +201,7 @@ function canViewTransaction(transaction) {
                         class="mt-5 flex flex-wrap items-center justify-end gap-1 border-t border-slate-100 pt-4"
                         aria-label="Halaman riwayat servis"
                     >
-                        <template v-for="(link, index) in serviceHistory.links" :key="index">
+                        <template v-for="link in serviceHistory.links" :key="`${link.label}-${link.url ?? 'disabled'}`">
                             <Link
                                 v-if="link.url"
                                 :href="link.url"
@@ -211,13 +211,11 @@ function canViewTransaction(transaction) {
                                     ? 'border-blue-600 bg-blue-600 text-white'
                                     : 'border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700'"
                                 :aria-current="link.active ? 'page' : undefined"
-                                v-html="link.label"
-                            />
+                            >{{ link.label.replace(/&laquo;|&raquo;/g, (entity) => entity === '&laquo;' ? '«' : '»') }}</Link>
                             <span
                                 v-else
                                 class="inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-3 text-xs font-medium text-slate-300"
-                                v-html="link.label"
-                            />
+                            >{{ link.label.replace(/&laquo;|&raquo;/g, (entity) => entity === '&laquo;' ? '«' : '»') }}</span>
                         </template>
                     </nav>
                 </section>

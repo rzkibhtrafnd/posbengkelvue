@@ -13,10 +13,7 @@ class VehicleRequest extends FormRequest
     {
         $user = $this->user();
 
-        return $user !== null && (
-            $user->role === UserRole::ADMIN
-            || ($this->isMethod('GET') && $user->role === UserRole::KASIR)
-        );
+        return $user?->role === UserRole::ADMIN;
     }
 
     /**
@@ -27,12 +24,12 @@ class VehicleRequest extends FormRequest
         $vehicleId = optional($this->route('vehicle'))->id ?? $this->route('vehicle');
 
         return [
-            'customer_id'      => ['nullable', 'exists:customers,id'],
-            'plate_number'     => ['required', 'string', 'max:20', Rule::unique('vehicles', 'plate_number')->ignore($vehicleId)],
-            'brand'            => ['required', 'string', 'max:100'],
-            'model'            => ['required', 'string', 'max:100'],
-            'year'             => ['nullable', 'string', 'max:4'],
-            'color'            => ['nullable', 'string', 'max:50'],
+            'customer_id' => ['nullable', 'exists:customers,id'],
+            'plate_number' => ['required', 'string', 'max:20', Rule::unique('vehicles', 'plate_number')->ignore($vehicleId)],
+            'brand' => ['required', 'string', 'max:100'],
+            'model' => ['required', 'string', 'max:100'],
+            'year' => ['nullable', 'string', 'max:4'],
+            'color' => ['nullable', 'string', 'max:50'],
         ];
     }
 }
