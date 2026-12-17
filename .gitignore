@@ -41,5 +41,9 @@ coverage/
 .DS_Store
 Thumbs.db
 
+# AI Agents & Anti-Slop
 AGENTS.md
-
+DESIGN.md
+design.md
+.agents/
+skills-lock.json
