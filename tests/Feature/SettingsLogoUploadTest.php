@@ -26,8 +26,6 @@ class SettingsLogoUploadTest extends TestCase
             'address' => 'Alamat bengkel test',
             'logo' => UploadedFile::fake()->image('logo.png'),
             'banks' => [],
-            'qris_payload' => '',
-            'tax_percentage' => '0.00',
         ]);
 
         $response->assertRedirect(route('admin.settings.edit'));

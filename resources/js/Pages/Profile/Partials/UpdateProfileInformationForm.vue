@@ -76,7 +76,7 @@ const form = useForm({
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="rounded-md text-sm text-gray-600 underline hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        class="rounded-md text-sm text-gray-600 underline hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:ring-offset-2"
                     >
                         Klik di sini untuk mengirim ulang email verifikasi.
                     </Link>

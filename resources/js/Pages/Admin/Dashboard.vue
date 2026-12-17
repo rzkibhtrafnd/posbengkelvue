@@ -140,7 +140,7 @@ function clearDateFilter() {
                                 id="dashboard-date-from"
                                 v-model="filterForm.date_from"
                                 type="date"
-                                class="h-9 rounded-lg border-white/20 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm focus:border-blue-300 focus:ring-blue-300"
+                                class="h-9 rounded-lg border-white/20 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                             />
                         </div>
                         <div class="flex items-center gap-2">
@@ -151,7 +151,7 @@ function clearDateFilter() {
                                 id="dashboard-date-to"
                                 v-model="filterForm.date_to"
                                 type="date"
-                                class="h-9 rounded-lg border-white/20 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm focus:border-blue-300 focus:ring-blue-300"
+                                class="h-9 rounded-lg border-white/20 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                             />
                         </div>
                         <button

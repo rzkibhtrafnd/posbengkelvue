@@ -61,7 +61,7 @@ function formatDate(value) {
             ]"
         />
 
-        <section class="mx-auto mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section class="mx-auto mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white">
             <div class="p-6">
                 <header class="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -74,11 +74,11 @@ function formatDate(value) {
                         </span>
                         <p class="mt-1 font-mono text-xs text-slate-500">{{ formatDate(transaction.transaction_date) }} WIB</p>
                         <p class="mt-1 text-xs font-semibold text-blue-700">{{ paymentLabel(transaction.payment_method) }}</p>
-                        <p class="mt-1 text-xs font-semibold text-green-700">{{ statusLabel(transaction.status) }}</p>
+                        <p class="mt-1 text-xs font-semibold text-emerald-700">{{ statusLabel(transaction.status) }}</p>
                     </div>
                 </header>
 
-                <div class="my-6 grid grid-cols-1 gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+                <div class="my-6 grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
                     <div>
                         <span class="block text-[10px] font-bold uppercase text-slate-400">Pelanggan</span>
                         <span class="font-bold text-slate-800">{{ transaction.customer_name }}</span>
@@ -132,7 +132,7 @@ function formatDate(value) {
                     </div>
                     <div class="flex justify-between">
                         <span>Diskon</span>
-                        <span class="font-mono text-red-500">- Rp {{ formatCurrency(transaction.discount) }}</span>
+                        <span class="font-mono text-rose-700">- Rp {{ formatCurrency(transaction.discount) }}</span>
                     </div>
                     <div class="flex justify-between border-t border-slate-100 pt-2 text-sm font-bold text-slate-900">
                         <span>TOTAL TAGIHAN</span>
@@ -150,7 +150,7 @@ function formatDate(value) {
                     </template>
                 </div>
 
-                <p v-if="transaction.notes" class="mt-5 whitespace-pre-line rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-600">
+                <p v-if="transaction.notes" class="mt-5 whitespace-pre-line rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
                     <span class="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-400">Catatan</span>
                     {{ transaction.notes }}
                 </p>

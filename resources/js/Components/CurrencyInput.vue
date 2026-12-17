@@ -77,7 +77,7 @@ function handleInput(event) {
 <template>
     <input
         v-bind="$attrs"
-        class="rounded-xl border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+        class="h-10 rounded-md border-slate-300 shadow-sm focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
         type="text"
         inputmode="numeric"
         :value="displayValue"

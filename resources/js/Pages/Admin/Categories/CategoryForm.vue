@@ -74,7 +74,7 @@ function submit() {
                         v-model="form.description"
                         rows="5"
                         maxlength="500"
-                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                         placeholder="Deskripsi kategori (opsional)"
                     ></textarea>
                     <div class="mt-2 flex items-start justify-between gap-4">

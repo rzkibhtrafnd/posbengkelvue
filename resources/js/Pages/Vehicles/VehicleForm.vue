@@ -87,7 +87,7 @@ function submit() {
                     <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <button
                             type="button"
-                            class="group flex min-h-[76px] items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                            class="group flex min-h-[76px] items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:ring-offset-2"
                             :class="isNewCustomer ? 'border-blue-500 bg-blue-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70'"
                             :aria-pressed="isNewCustomer"
                             @click="setCustomerMode(true)"
@@ -108,7 +108,7 @@ function submit() {
                         </button>
                         <button
                             type="button"
-                            class="group flex min-h-[76px] items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                            class="group flex min-h-[76px] items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:ring-offset-2"
                             :class="!isNewCustomer ? 'border-blue-500 bg-blue-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70'"
                             :aria-pressed="!isNewCustomer"
                             @click="setCustomerMode(false)"
@@ -135,7 +135,7 @@ function submit() {
                             id="customer_id"
                             v-model="form.customer_id"
                             required
-                            class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                             @change="selectCustomer"
                         >
                             <option value="">Pilih nama atau nomor telepon</option>
@@ -184,7 +184,7 @@ function submit() {
                                 v-model="form.address"
                                 rows="2"
                                 maxlength="500"
-                                class="mt-1 block w-full rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                class="mt-1 block w-full rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                                 placeholder="Alamat pemilik (opsional)"
                             ></textarea>
                             <InputError class="mt-2" :message="form.errors.address" />

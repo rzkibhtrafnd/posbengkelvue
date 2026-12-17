@@ -83,7 +83,7 @@ function formatTime(value) {
                         type="search"
                         name="search"
                         placeholder="Nama shift..."
-                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold shadow-sm placeholder:text-slate-300 focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold shadow-sm placeholder:text-slate-300 focus:border-slate-900 focus:ring-slate-900/10"
                     />
                 </label>
                 <div class="ml-auto flex shrink-0 items-center gap-2">
@@ -98,9 +98,9 @@ function formatTime(value) {
                 </div>
             </form>
 
-            <div class="mt-5 overflow-x-auto">
+            <div class="mt-5 max-h-[calc(100vh-22rem)] overflow-auto overscroll-contain">
                 <table class="min-w-full divide-y divide-slate-200">
-                    <thead>
+                    <thead class="sticky top-0 z-10 bg-slate-50">
                         <tr class="text-left text-sm font-medium text-slate-600">
                             <th class="px-3 py-2">No.</th>
                             <th class="px-3 py-2">Nama Shift</th>
@@ -119,7 +119,7 @@ function formatTime(value) {
                                 <div class="flex items-center justify-center gap-2">
                                     <Link
                                         :href="route('admin.shifts.edit', shift.id)"
-                                        class="inline-flex items-center rounded border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        class="inline-flex items-center rounded border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
                                     >
                                         <i class="fa-solid fa-pen mr-1"></i>
                                         Edit

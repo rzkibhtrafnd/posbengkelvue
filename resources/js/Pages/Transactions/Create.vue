@@ -10,7 +10,6 @@ defineProps({
     categories: { type: Array, required: true },
     vehicles: { type: Array, required: true },
     mechanics: { type: Array, required: true },
-    banks: { type: Array, default: () => [] },
     cashierSession: { type: Object, default: null },
     transaction: { type: Object, default: null },
     initialCart: { type: Array, default: () => [] },
@@ -44,7 +43,6 @@ const indexRoute = computed(() => (
             :categories="categories"
             :vehicles="vehicles"
             :mechanics="mechanics"
-            :banks="banks"
             :cashier-session="cashierSession"
             :transaction="transaction"
             :initial-cart="initialCart"

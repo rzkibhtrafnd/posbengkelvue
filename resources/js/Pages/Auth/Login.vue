@@ -57,7 +57,7 @@ const submit = () => {
                         id="email"
                         v-model="form.email"
                         type="email"
-                        class="block w-full rounded-xl border-slate-200 py-3 pl-11 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-blue-600 focus:ring-blue-600"
+                        class="block w-full rounded-xl border-slate-200 py-3 pl-11 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-slate-900 focus:ring-slate-900/10"
                         placeholder="nama@email.com"
                         required
                         autofocus
@@ -75,7 +75,7 @@ const submit = () => {
                         id="password"
                         v-model="form.password"
                         type="password"
-                        class="block w-full rounded-xl border-slate-200 py-3 pl-11 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-blue-600 focus:ring-blue-600"
+                        class="block w-full rounded-xl border-slate-200 py-3 pl-11 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-slate-900 focus:ring-slate-900/10"
                         placeholder="Masukkan kata sandi"
                         required
                         autocomplete="current-password"
@@ -89,14 +89,14 @@ const submit = () => {
                     v-model="form.remember"
                     type="checkbox"
                     name="remember"
-                    class="rounded border-slate-300 text-blue-600 shadow-sm focus:ring-blue-600"
+                    class="rounded border-slate-300 text-blue-600 shadow-sm focus:ring-slate-900/10"
                 />
                 Ingat saya di perangkat ini
             </label>
 
             <button
                 type="submit"
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                 :disabled="form.processing"
             >
                 <i v-if="form.processing" class="fa-solid fa-circle-notch animate-spin"></i>

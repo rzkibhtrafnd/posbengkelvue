@@ -5,13 +5,13 @@ import InputError from '@/Components/InputError.vue';
 import CurrencyInput from '@/Components/CurrencyInput.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
+import PaginationControls from '@/Components/PaginationControls.vue';
 
 const props = defineProps({
     products: { type: Array, required: true },
     categories: { type: Array, required: true },
     vehicles: { type: Array, required: true },
     mechanics: { type: Array, required: true },
-    banks: { type: Array, default: () => [] },
     cashierSession: { type: Object, default: null },
     transaction: { type: Object, default: null },
     initialCart: { type: Array, default: () => [] },
@@ -23,6 +23,8 @@ const isAdmin = computed(() => (page.props.auth?.user?.role?.value ?? page.props
 const backRoute = computed(() => isAdmin.value ? 'admin.transactions.index' : 'kasir.transactions.index');
 const categoryId = ref('');
 const productSearch = ref('');
+const productPage = ref(1);
+const productsPerPage = 12;
 const paymentModalOpen = ref(false);
 
 const form = useForm({
@@ -53,6 +55,10 @@ watch(() => form.payment_method, (method) => {
     if (method !== 'cash') paymentModalOpen.value = false;
 });
 
+watch([categoryId, productSearch], () => {
+    productPage.value = 1;
+});
+
 const filteredProducts = computed(() => props.products.filter((product) => {
     const matchesCategory = !categoryId.value || String(product.category?.name) === String(categoryId.value);
     const query = productSearch.value.trim().toLowerCase();
@@ -62,6 +68,17 @@ const filteredProducts = computed(() => props.products.filter((product) => {
 
     return matchesCategory && matchesSearch;
 }));
+const productPageCount = computed(() => Math.max(1, Math.ceil(filteredProducts.value.length / productsPerPage)));
+const localProductPagination = computed(() => ({
+    page: productPage.value,
+    pageCount: productPageCount.value,
+    total: filteredProducts.value.length,
+}));
+const visibleProducts = computed(() => {
+    const start = (productPage.value - 1) * productsPerPage;
+
+    return filteredProducts.value.slice(start, start + productsPerPage);
+});
 
 const subtotal = computed(() => form.items.reduce((sum, item) => sum + Number(item.selling_price) * Number(item.qty), 0));
 const discount = computed(() => Math.min(Math.max(Number(form.discount) || 0, 0), subtotal.value));
@@ -158,10 +175,10 @@ function submit() {
 </script>
 
 <template>
-    <form class="mt-4 grid grid-cols-1 items-start gap-6 font-sans lg:grid-cols-12" @submit.prevent="submit">
+    <form class="mt-4 grid grid-cols-1 items-start gap-4 font-sans md:grid-cols-12 xl:gap-6" @submit.prevent="submit">
         <div
             v-if="cashierSession"
-            class="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800 lg:col-span-12"
+            class="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800 md:col-span-12"
         >
             <i class="fa-solid fa-clock text-blue-600"></i>
             <span>
@@ -172,7 +189,7 @@ function submit() {
         </div>
 
         <!-- KOLOM KIRI: Katalog Barang & Select Unit (8/12) -->
-        <div class="space-y-4 lg:col-span-7 xl:col-span-8">
+        <div class="space-y-4 md:col-span-7 md:flex md:min-h-0 md:flex-col xl:col-span-8 2xl:col-span-8">
             
             <!-- Unit & Montir Picker Card -->
             <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2">
@@ -183,7 +200,7 @@ function submit() {
                     <select
                         id="vehicle_id"
                         v-model="form.vehicle_id"
-                        class="w-full rounded-xl border-slate-200 text-xs font-semibold shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 text-xs font-semibold shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="">Tanpa kendaraan (pembelian produk)</option>
                         <option v-for="vehicle in vehicles" :key="vehicle.id" :value="vehicle.id">
@@ -201,7 +218,7 @@ function submit() {
                         id="mechanic_id"
                         v-model="form.mechanic_id"
                         :disabled="!form.vehicle_id"
-                        class="w-full rounded-xl border-slate-200 text-xs font-semibold shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 text-xs font-semibold shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="">{{ form.vehicle_id ? 'Tanpa montir' : 'Pilih kendaraan untuk memilih montir' }}</option>
                         <option v-for="mechanic in mechanics" :key="mechanic.id" :value="mechanic.id">
@@ -213,7 +230,7 @@ function submit() {
             </div>
 
             <!-- Katalog & Filter Area -->
-            <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm md:flex md:min-h-0 md:flex-1 md:flex-col xl:p-4">
                 <div class="flex flex-col gap-3">
                     <!-- Search Input -->
                     <div class="w-full">
@@ -221,7 +238,7 @@ function submit() {
                             v-model="productSearch"
                             type="text"
                             placeholder="Scan barcode / cari nama sparepart atau jasa..."
-                            class="w-full rounded-xl border-slate-200 px-3 py-2 text-xs font-semibold shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            class="w-full rounded-xl border-slate-200 px-3 py-2 text-xs font-semibold shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                         />
                     </div>
 
@@ -249,9 +266,9 @@ function submit() {
                 </div>
 
                 <!-- Products Grid -->
-                <div class="grid max-h-[500px] grid-cols-2 gap-3 overflow-y-auto p-1 sm:grid-cols-3 xl:grid-cols-4">
+                <div class="grid max-h-[500px] grid-cols-2 gap-2 overflow-y-auto p-1 md:max-h-[32rem] xl:gap-3 2xl:grid-cols-4">
                     <button
-                        v-for="product in filteredProducts"
+                        v-for="product in visibleProducts"
                         :key="product.id"
                         type="button"
                         :disabled="isAtStockLimit(product)"
@@ -283,7 +300,6 @@ function submit() {
                             </span>
                         </div>
                         
-                        <!-- Optional Floating Cart Quantity Indicator -->
                         <span v-if="cartQuantity(product.id)" class="absolute bottom-[44px] right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white shadow">
                             {{ cartQuantity(product.id) }}
                         </span>
@@ -292,12 +308,20 @@ function submit() {
                         Produk atau jasa tidak ditemukan.
                     </div>
                 </div>
+                <PaginationControls
+                    v-if="filteredProducts.length > productsPerPage"
+                    :local-page="localProductPagination.page"
+                    :local-page-count="localProductPagination.pageCount"
+                    :local-total="localProductPagination.total"
+                    :local-page-size="productsPerPage"
+                    @page-change="productPage = $event"
+                />
                 <InputError class="mt-2" :message="form.errors.items" />
             </div>
         </div>
 
         <!-- KOLOM KANAN: Billing & Payment Sticky Panel (4/12) -->
-        <div class="sticky top-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 xl:col-span-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm md:col-span-5 md:flex md:h-full md:min-h-0 md:flex-col xl:p-5 2xl:col-span-4">
             
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="text-base font-bold text-slate-900">
@@ -306,7 +330,7 @@ function submit() {
                 <SecondaryButton
                     v-if="form.items.length > 0"
                     type="button"
-                    class="px-3 py-1.5 normal-case tracking-normal text-red-600 hover:text-red-700"
+                    class="px-3 py-1.5 text-red-600 hover:text-red-700"
                     @click="resetCart"
                 >
                     Kosongkan
@@ -314,7 +338,7 @@ function submit() {
             </div>
 
             <!-- Items List -->
-            <div class="my-4 max-h-[260px] space-y-2 overflow-y-auto pr-1">
+            <div class="my-3 max-h-[20rem] space-y-2 overflow-y-auto pr-1 xl:my-4">
                 <div v-if="form.items.length === 0" class="py-8 text-center text-slate-400">
                     <p class="text-xs">Belum ada item dipilih.</p>
                     <p class="mt-1 text-[11px]">Pilih produk atau jasa dari katalog.</p>
@@ -364,7 +388,7 @@ function submit() {
                         min="0"
                         :max="subtotal"
                         placeholder="0"
-                        class="w-32 rounded-lg border-slate-200 px-2 py-1.5 text-right font-mono text-xs font-bold focus:border-blue-500 focus:ring-blue-500"
+                        class="w-32 rounded-lg border-slate-200 px-2 py-1.5 text-right font-mono text-xs font-bold focus:border-slate-900 focus:ring-slate-900/10"
                     />
                 </div>
                 <InputError class="mt-1" :message="form.errors.discount" />
@@ -382,7 +406,7 @@ function submit() {
                     <select
                         v-model="form.payment_method"
                         required
-                        class="w-full rounded-xl border-slate-200 text-xs font-semibold focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 text-xs font-semibold focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="cash">Tunai (Cash)</option>
                         <option value="qris">QRIS / Digital</option>
@@ -396,30 +420,6 @@ function submit() {
                         Atur pembayaran tunai
                     </SecondaryButton>
                     <p v-if="cashShortfall" class="mt-1 text-center text-xs font-medium text-amber-700">Pembayaran tunai belum cukup.</p>
-                </div>
-
-                <div
-                    v-if="form.payment_method === 'transfer'"
-                    class="space-y-3 rounded-xl border border-blue-100 bg-blue-50 p-3"
-                >
-                    <div class="flex items-center gap-2 text-xs font-bold text-blue-900">
-                        <i class="fa-solid fa-building-columns"></i>
-                        Informasi rekening transfer
-                    </div>
-                    <div v-if="banks.length" class="space-y-2">
-                        <div
-                            v-for="(bank, index) in banks"
-                            :key="`${bank.bank_name}-${bank.bank_account_number}-${bank.bank_account_holder}`"
-                            class="rounded-lg border border-blue-100 bg-white p-3 text-xs"
-                        >
-                            <p class="font-bold text-slate-800">{{ bank.bank_name }}</p>
-                            <p class="mt-1 font-mono text-sm font-bold tracking-wide text-blue-700">{{ bank.bank_account_number }}</p>
-                            <p class="mt-1 text-slate-500">a.n. {{ bank.bank_account_holder }}</p>
-                        </div>
-                    </div>
-                    <p v-else class="text-xs leading-5 text-blue-800">
-                        Informasi rekening belum diatur. Silakan konfirmasi rekening pembayaran kepada pihak bengkel.
-                    </p>
                 </div>
 
                 <PrimaryButton
@@ -482,7 +482,7 @@ function submit() {
                             step="1"
                             autofocus
                             @keydown.enter.prevent
-                            class="w-full rounded-xl border-slate-300 py-3 text-right font-mono text-lg font-bold focus:border-blue-500 focus:ring-blue-500"
+                            class="w-full rounded-xl border-slate-300 py-3 text-right font-mono text-lg font-bold focus:border-slate-900 focus:ring-slate-900/10"
                             placeholder="Contoh: 100.000"
                         />
                         <InputError class="mt-1" :message="form.errors.pay_amount" />

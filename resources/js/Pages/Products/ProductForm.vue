@@ -96,7 +96,7 @@ function submit() {
                         id="category_id"
                         v-model="form.category_id"
                         required
-                        class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="" disabled>Pilih kategori produk</option>
                         <option
@@ -116,7 +116,7 @@ function submit() {
                         id="type"
                         v-model="form.type"
                         required
-                        class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="" disabled>Pilih jenis produk atau jasa</option>
                         <option value="barang">Barang</option>
@@ -203,7 +203,7 @@ function submit() {
                         v-model="form.description"
                         rows="4"
                         maxlength="500"
-                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                         placeholder="Deskripsi produk atau jasa (opsional)"
                     ></textarea>
                     <InputError class="mt-2" :message="form.errors.description" />

@@ -57,7 +57,7 @@ const paginationRouteParams = { cashierSession: props.session.id };
         />
 
         <div class="space-y-6">
-            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <section class="overflow-hidden rounded-lg border border-slate-200 bg-white">
                 <header class="flex flex-col gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-start sm:justify-between">
                     <div class="flex items-start gap-4">
                         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -86,27 +86,27 @@ const paginationRouteParams = { cashierSession: props.session.id };
                 </header>
 
                 <div class="grid gap-4 p-6 sm:grid-cols-2 xl:grid-cols-4">
-                    <article class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <article class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                         <p class="text-xs font-bold uppercase tracking-wide text-slate-400">Modal Awal</p>
                         <p class="mt-2 font-mono text-lg font-extrabold text-slate-900">Rp {{ formatCurrency(session.starting_cash) }}</p>
                     </article>
-                    <article class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <article class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                         <p class="text-xs font-bold uppercase tracking-wide text-slate-400">Kas Sistem</p>
                         <p class="mt-2 font-mono text-lg font-extrabold text-slate-900">
                             {{ session.ending_cash_system === null ? '—' : `Rp ${formatCurrency(session.ending_cash_system)}` }}
                         </p>
                     </article>
-                    <article class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <article class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                         <p class="text-xs font-bold uppercase tracking-wide text-slate-400">Kas Aktual</p>
                         <p class="mt-2 font-mono text-lg font-extrabold text-slate-900">
                             {{ session.ending_cash_actual === null ? '—' : `Rp ${formatCurrency(session.ending_cash_actual)}` }}
                         </p>
                     </article>
-                    <article class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <article class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                         <p class="text-xs font-bold uppercase tracking-wide text-slate-400">Selisih</p>
                         <p
                             class="mt-2 font-mono text-lg font-extrabold"
-                            :class="Number(session.difference) < 0 ? 'text-red-600' : Number(session.difference) > 0 ? 'text-emerald-700' : 'text-slate-900'"
+                            :class="Number(session.difference) < 0 ? 'text-rose-700' : Number(session.difference) > 0 ? 'text-emerald-700' : 'text-slate-900'"
                         >
                             {{ session.ending_cash_actual === null ? '—' : `${Number(session.difference) > 0 ? '+' : ''}Rp ${formatCurrency(session.difference)}` }}
                         </p>
@@ -191,7 +191,7 @@ const paginationRouteParams = { cashierSession: props.session.id };
                                 <td class="px-3 py-3 text-center">
                                     <Link
                                         :href="route('admin.transactions.show', transaction.id)"
-                                        class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
                                         title="Lihat detail transaksi"
                                     >
                                         <i class="fa-solid fa-eye mr-1"></i>

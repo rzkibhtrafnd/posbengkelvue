@@ -3,17 +3,19 @@ import { ref, computed } from 'vue';
 import { usePage, Link } from '@inertiajs/vue3';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 
-// State Sidebar & Profile
 const sidebarOpen = ref(false);
-const sidebarMinimized = ref(false);
+const sidebarMinimized = ref(localStorage.getItem('posbengkel.sidebarMinimized') === 'true');
 
-// Akses data global dari Inertia ($page.props)
+function toggleSidebarMinimized() {
+    sidebarMinimized.value = !sidebarMinimized.value;
+    localStorage.setItem('posbengkel.sidebarMinimized', String(sidebarMinimized.value));
+}
+
 const page = usePage();
 const user = computed(() => page.props.auth?.user || {});
 const workshop = computed(() => page.props.workshop || {});
 const flash = computed(() => page.props.flash || {});
 
-// Helper Role Check (Sesuai dengan logika Blade sebelumnya)
 const isAdmin = computed(() => {
     return user.value.role === 'admin' || user.value.role?.value === 'admin';
 });
@@ -478,7 +480,7 @@ const isRouteActive = (pattern) => {
 
                     <!-- Tombol Desktop Sidebar (Minimize) -->
                     <button
-                        @click="sidebarMinimized = !sidebarMinimized"
+                        @click="toggleSidebarMinimized"
                         class="hidden mr-4 text-slate-500 focus:outline-none lg:block shrink-0 hover:text-blue-600 transition-colors"
                         title="Toggle Sidebar"
                     >
@@ -501,7 +503,7 @@ const isRouteActive = (pattern) => {
             </header>
 
             <!-- Main Page Content -->
-            <main class="flex-1 p-6 bg-slate-50">
+            <main class="flex-1 bg-slate-50 p-6">
                 <!-- Flash Message Success -->
                 <div v-if="flash.success" class="mb-4 overflow-hidden bg-white border border-slate-100 shadow-sm rounded-xl">
                     <div class="p-4 text-green-800 border-l-4 border-green-200 bg-green-50 font-medium">

@@ -16,7 +16,6 @@ class ActivityLogObserver
         'remember_token',
         'token',
         'banks',
-        'qris_payload',
     ];
 
     public function created(Model $model): void

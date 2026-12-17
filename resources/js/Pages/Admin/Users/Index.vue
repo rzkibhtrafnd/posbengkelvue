@@ -80,9 +80,9 @@ function userNumber(index) {
                 </PrimaryButton>
             </header>
 
-            <div class="mt-6 overflow-x-auto">
+            <div class="mt-6 max-h-[calc(100vh-22rem)] overflow-auto overscroll-contain">
                 <table class="min-w-full divide-y divide-slate-200">
-                    <thead>
+                    <thead class="sticky top-0 z-10 bg-slate-50">
                         <tr class="text-left text-sm font-medium text-slate-600">
                             <th class="px-3 py-2" scope="col">No.</th>
                             <th class="px-3 py-2" scope="col">Nama Pengguna</th>

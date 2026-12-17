@@ -118,7 +118,6 @@ function fieldLabel(field) {
         status: 'Status',
         stock: 'Stok',
         subtotal: 'Subtotal',
-        tax_percentage: 'Persentase Pajak',
         type: 'Jenis',
         unit: 'Satuan',
         vehicle_plate_number: 'Nomor Polisi',
@@ -224,7 +223,7 @@ function transactionItemCount(log) {
                         type="search"
                         name="search"
                         placeholder="Pengguna atau data..."
-                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold shadow-sm placeholder:text-slate-300 focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold shadow-sm placeholder:text-slate-300 focus:border-slate-900 focus:ring-slate-900/10"
                     />
                 </label>
                 <label class="flex min-w-[150px] items-center gap-2">
@@ -232,7 +231,7 @@ function transactionItemCount(log) {
                     <select
                         v-model="filterForm.action"
                         name="action"
-                        class="w-full cursor-pointer rounded-xl border-slate-200 bg-white py-1.5 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full cursor-pointer rounded-xl border-slate-200 bg-white py-1.5 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="">Semua</option>
                         <option value="created">Dibuat</option>
@@ -245,7 +244,7 @@ function transactionItemCount(log) {
                     <select
                         v-model="filterForm.actor_role"
                         name="actor_role"
-                        class="w-full cursor-pointer rounded-xl border-slate-200 bg-white py-1.5 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full cursor-pointer rounded-xl border-slate-200 bg-white py-1.5 pl-3 pr-8 text-xs font-semibold text-slate-700 shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="">Semua</option>
                         <option value="admin">Admin</option>
@@ -258,7 +257,7 @@ function transactionItemCount(log) {
                         v-model="filterForm.date_from"
                         type="date"
                         name="date_from"
-                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     />
                 </label>
                 <label class="flex min-w-[165px] items-center gap-2">
@@ -267,7 +266,7 @@ function transactionItemCount(log) {
                         v-model="filterForm.date_to"
                         type="date"
                         name="date_to"
-                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="w-full rounded-xl border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     />
                 </label>
                 <div class="ml-auto flex shrink-0 items-center gap-2">
@@ -282,9 +281,9 @@ function transactionItemCount(log) {
                 </div>
             </form>
 
-            <div class="mt-6 overflow-x-auto">
+            <div class="mt-6 max-h-[calc(100vh-22rem)] overflow-auto overscroll-contain">
                 <table class="min-w-full divide-y divide-slate-200">
-                    <thead>
+                    <thead class="sticky top-0 z-10 bg-slate-50">
                         <tr class="text-left text-sm font-medium text-slate-600">
                             <th class="whitespace-nowrap px-3 py-2" scope="col">Waktu</th>
                             <th class="whitespace-nowrap px-3 py-2" scope="col">Pengguna</th>
@@ -398,7 +397,7 @@ function transactionItemCount(log) {
                                                             </tr>
                                                         </thead>
                                                         <tbody class="divide-y divide-slate-100">
-                                                            <tr v-for="(item, index) in version.snapshot.items" :key="`${version.label}-${index}`">
+                                                            <tr v-for="item in version.snapshot.items" :key="`${version.label}-${item.product_name}-${item.product_type}-${item.qty}-${item.subtotal}`">
                                                                 <td class="px-3 py-2 font-semibold text-slate-700">
                                                                     {{ item.product_name }}
                                                                     <span class="block font-normal text-slate-400">{{ displayValue(item.product_type, 'product_type') }}</span>

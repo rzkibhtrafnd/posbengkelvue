@@ -104,7 +104,7 @@ function submit() {
                         id="status"
                         v-model="form.status"
                         required
-                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                     >
                         <option value="active">Aktif</option>
                         <option value="inactive">Nonaktif</option>
@@ -118,7 +118,7 @@ function submit() {
                         v-model="form.address"
                         rows="4"
                         maxlength="500"
-                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10"
                         placeholder="Alamat montir (opsional)"
                     ></textarea>
                     <div class="mt-2 flex justify-between gap-4">

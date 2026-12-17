@@ -44,7 +44,7 @@ const formattedSellingPrice = computed(() => (
             ]"
         />
 
-        <section class="mx-auto mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section class="mx-auto mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white">
             <div class="p-6">
                 <header class="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -52,7 +52,7 @@ const formattedSellingPrice = computed(() => (
                             class="rounded-md px-2.5 py-0.5 text-xs font-bold uppercase"
                             :class="isPhysicalProduct
                                 ? 'bg-slate-100 text-slate-700'
-                                : 'bg-purple-100 text-purple-700'"
+                                : 'bg-slate-100 text-slate-700'"
                         >
                             {{ type }}
                         </span>
@@ -70,7 +70,7 @@ const formattedSellingPrice = computed(() => (
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">
                             Informasi Item
                         </h4>
-                        <dl class="space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
+                        <dl class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                             <div class="flex justify-between gap-4 text-sm">
                                 <dt class="text-slate-500">Kategori</dt>
                                 <dd class="text-right font-semibold text-slate-800">
@@ -98,7 +98,7 @@ const formattedSellingPrice = computed(() => (
                         </h4>
                         <dl
                             v-if="isPhysicalProduct"
-                            class="space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-4"
+                            class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4"
                         >
                             <div class="flex items-center justify-between gap-4 text-sm">
                                 <dt class="text-slate-500">Sisa Stok</dt>
@@ -121,7 +121,7 @@ const formattedSellingPrice = computed(() => (
                         </dl>
                         <div
                             v-else
-                            class="rounded-xl border border-purple-100 bg-purple-50/50 p-4 text-sm text-purple-800"
+                            class="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700"
                         >
                             <i class="fa-solid fa-circle-info mr-1"></i>
                             Item ini berjenis <strong>Jasa/Layanan</strong> dan tidak mengikat stok barang inventaris.
@@ -132,7 +132,7 @@ const formattedSellingPrice = computed(() => (
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">
                             Deskripsi / Catatan
                         </h4>
-                        <p class="whitespace-pre-line rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-600">
+                        <p class="whitespace-pre-line rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
                             {{ product.description || 'Tidak ada deskripsi tambahan.' }}
                         </p>
                     </section>

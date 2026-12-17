@@ -19,8 +19,6 @@ return new class extends Migration
             $table->text('address');
             $table->string('logo_path')->nullable();
             $table->json('banks')->nullable();
-            $table->text('qris_payload')->nullable();
-            $table->decimal('tax_percentage', 5, 2)->default(0);
             $table->timestamps();
         });
     }

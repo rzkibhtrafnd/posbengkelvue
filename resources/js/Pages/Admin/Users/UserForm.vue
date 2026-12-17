@@ -97,7 +97,7 @@ function submit() {
                         v-model="form.role"
                         :disabled="isSelf"
                         required
-                        class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 disabled:cursor-not-allowed disabled:bg-slate-100"
+                        class="mt-1 block w-full cursor-pointer rounded-xl border-slate-300 p-2.5 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10 disabled:cursor-not-allowed disabled:bg-slate-100"
                     >
                         <option value="kasir">Kasir</option>
                         <option value="admin">Admin Utama</option>

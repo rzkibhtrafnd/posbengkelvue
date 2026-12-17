@@ -127,14 +127,14 @@ function goBack() {
             <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                     :href="homeUrl"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-xs font-bold uppercase tracking-wide text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-xs font-bold uppercase tracking-wide text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:ring-offset-2"
                 >
                     <i class="fa-solid fa-house" aria-hidden="true"></i>
                     {{ isAuthenticated ? 'Ke Dashboard' : 'Ke Halaman Masuk' }}
                 </Link>
                 <button
                     type="button"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 text-xs font-bold uppercase tracking-wide text-slate-600 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 text-xs font-bold uppercase tracking-wide text-slate-600 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:ring-offset-2"
                     @click="goBack"
                 >
                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>

@@ -26,10 +26,10 @@ const form = useForm({
         bank_account_number: bank.bank_account_number ?? '',
         bank_account_holder: bank.bank_account_holder ?? '',
     })),
-    qris_payload: props.setting?.qris_payload ?? '',
-    tax_percentage: props.setting?.tax_percentage ?? '0.00',
 });
 
+const bankKeyCounter = ref(0);
+const bankKeys = ref(form.banks.map(() => ++bankKeyCounter.value));
 const logoPreview = ref(null);
 const logoUrl = computed(() => logoPreview.value || (form.remove_logo ? null : props.setting?.logo_url));
 
@@ -55,10 +55,12 @@ function addBank() {
         bank_account_number: '',
         bank_account_holder: '',
     });
+    bankKeys.value.push(++bankKeyCounter.value);
 }
 
 function removeBank(index) {
     form.banks.splice(index, 1);
+    bankKeys.value.splice(index, 1);
 }
 
 function submit() {
@@ -99,7 +101,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div>
                     <InputLabel for="address" value="Alamat" />
-                    <textarea id="address" v-model="form.address" rows="3" required maxlength="5000" class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Alamat lengkap bengkel"></textarea>
+                    <textarea id="address" v-model="form.address" rows="3" required maxlength="5000" class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10" placeholder="Alamat lengkap bengkel"></textarea>
                     <InputError class="mt-2" :message="form.errors.address" />
                 </div>
                 <div class="md:col-span-2">
@@ -118,7 +120,7 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
                 <div class="mt-2 border-b border-slate-100 pb-2 md:col-span-2">
-                    <h4 class="text-sm font-bold text-slate-700">Pembayaran dan Pajak</h4>
+                    <h4 class="text-sm font-bold text-slate-700">Informasi Pembayaran</h4>
                 </div>
                 <div class="md:col-span-2">
                     <div class="mb-3 flex items-center justify-between gap-3">
@@ -134,7 +136,7 @@ onBeforeUnmount(() => {
                     <div v-if="form.banks.length" class="space-y-4">
                         <div
                             v-for="(bank, index) in form.banks"
-                            :key="`${bank.bank_name}-${bank.bank_account_number}-${bank.bank_account_holder}`"
+                            :key="bankKeys[index]"
                             class="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
                         >
                             <div class="mb-3 flex items-center justify-between">
@@ -166,29 +168,6 @@ onBeforeUnmount(() => {
                         Belum ada rekening bank. Klik “Tambah Bank” untuk menambahkan rekening.
                     </p>
                     <InputError class="mt-2" :message="form.errors.banks" />
-                </div>
-                <div class="grid grid-cols-1 gap-4 md:col-span-2 md:grid-cols-4">
-                    <div>
-                        <InputLabel for="tax_percentage" value="Pajak (%)" />
-                        <TextInput id="tax_percentage" v-model="form.tax_percentage" type="number" class="mt-1 block w-full" min="0" max="100" step="0.01" required />
-                        <p class="mt-1 text-xs text-slate-500">Isi 0 jika pajak tidak digunakan.</p>
-                        <InputError class="mt-2" :message="form.errors.tax_percentage" />
-                    </div>
-                    <div class="md:col-span-3">
-                        <InputLabel for="qris_payload" value="Payload QRIS Struk" />
-                        <textarea
-                            id="qris_payload"
-                            v-model="form.qris_payload"
-                            rows="3"
-                            maxlength="5000"
-                            class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
-                            placeholder="Masukkan payload QRIS yang akan dicetak pada struk"
-                        ></textarea>
-                        <div class="mt-2 flex items-start justify-between gap-4">
-                            <InputError :message="form.errors.qris_payload" />
-                            <span class="shrink-0 text-xs text-slate-400">{{ form.qris_payload.length }}/5000</span>
-                        </div>
-                    </div>
                 </div>
                 <div class="mt-4 flex items-center justify-end gap-3 md:col-span-2">
                     <Link :href="route('admin.dashboard')">

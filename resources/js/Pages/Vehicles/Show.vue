@@ -41,6 +41,13 @@ function formatCurrency(value) {
     return new Intl.NumberFormat('id-ID').format(Number(value) || 0);
 }
 
+function paginationLabel(label) {
+    return label
+        .replace(/&laquo;|&#171;|&#xAB;/gi, '«')
+        .replace(/&raquo;|&#187;|&#xBB;/gi, '»')
+        .replace(/&amp;/gi, '&');
+}
+
 function canViewTransaction(transaction) {
     return isAdmin.value || Number(transaction.user_id) === Number(user.value.id);
 }
@@ -64,7 +71,7 @@ function canViewTransaction(transaction) {
             ]"
         />
 
-        <section class="mx-auto mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section class="mx-auto mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white">
             <div class="p-6">
                 <header class="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -78,7 +85,7 @@ function canViewTransaction(transaction) {
                 </header>
 
                 <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <section class="space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <section class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                         <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Rincian Kendaraan</h4>
                         <dl class="space-y-3">
                             <div class="flex justify-between gap-4 text-sm">
@@ -102,7 +109,7 @@ function canViewTransaction(transaction) {
                         </dl>
                     </section>
 
-                    <section class="space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <section class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                         <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Informasi Pemilik</h4>
                         <dl class="space-y-3">
                             <div class="flex justify-between gap-4 text-sm">
@@ -206,16 +213,16 @@ function canViewTransaction(transaction) {
                                 v-if="link.url"
                                 :href="link.url"
                                 preserve-scroll
-                                class="inline-flex min-h-9 items-center justify-center rounded-lg border px-3 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                class="inline-flex min-h-9 items-center justify-center rounded-lg border px-3 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900/10"
                                 :class="link.active
                                     ? 'border-blue-600 bg-blue-600 text-white'
                                     : 'border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700'"
                                 :aria-current="link.active ? 'page' : undefined"
-                            >{{ link.label.replace(/&laquo;|&raquo;/g, (entity) => entity === '&laquo;' ? '«' : '»') }}</Link>
+                            >{{ paginationLabel(link.label) }}</Link>
                             <span
                                 v-else
                                 class="inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-3 text-xs font-medium text-slate-300"
-                            >{{ link.label.replace(/&laquo;|&raquo;/g, (entity) => entity === '&laquo;' ? '«' : '»') }}</span>
+                            >{{ paginationLabel(link.label) }}</span>
                         </template>
                     </nav>
                 </section>

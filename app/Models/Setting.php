@@ -13,15 +13,12 @@ class Setting extends Model
         'address',
         'logo_path',
         'banks',
-        'qris_payload',
-        'tax_percentage',
     ];
 
     protected function casts(): array
     {
         return [
             'banks' => 'array',
-            'tax_percentage' => 'decimal:2',
         ];
     }
 }

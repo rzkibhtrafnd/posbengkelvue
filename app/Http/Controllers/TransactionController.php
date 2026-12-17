@@ -60,14 +60,11 @@ class TransactionController extends Controller
         $categories = Category::orderBy('name')->get();
         $vehicles = Vehicle::with('customer')->orderBy('plate_number')->get();
         $mechanics = Mechanic::orderBy('name')->get();
-        $banks = Setting::query()->first(['banks'])?->banks ?? [];
-
         return Inertia::render('Transactions/Create', compact(
             'products',
             'categories',
             'vehicles',
             'mechanics',
-            'banks',
             'cashierSession',
         ));
     }
@@ -107,8 +104,6 @@ class TransactionController extends Controller
         $categories = Category::orderBy('name')->get();
         $vehicles = Vehicle::with('customer')->orderBy('plate_number')->get();
         $mechanics = Mechanic::orderBy('name')->get();
-        $banks = Setting::query()->first(['banks'])?->banks ?? [];
-
         $transaction->load('items.product');
         $initialCart = $transaction->items->map(function ($item) {
             return [
@@ -126,7 +121,6 @@ class TransactionController extends Controller
             'categories',
             'vehicles',
             'mechanics',
-            'banks',
             'transaction',
             'initialCart'
         ));

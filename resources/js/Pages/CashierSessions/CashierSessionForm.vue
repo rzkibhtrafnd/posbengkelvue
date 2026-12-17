@@ -53,7 +53,7 @@ function submit() {
             <template v-if="!isClosing">
                 <div>
                     <InputLabel for="shift_id" value="Shift" />
-                    <select id="shift_id" v-model="form.shift_id" required class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select id="shift_id" v-model="form.shift_id" required class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10">
                         <option value="" disabled>Pilih shift</option>
                         <option v-for="shift in shifts" :key="shift.id" :value="shift.id">
                             {{ shift.name }} ({{ shift.start_time.slice(0, 5) }}–{{ shift.end_time.slice(0, 5) }})
@@ -84,7 +84,7 @@ function submit() {
                 </div>
                 <div class="md:col-span-2">
                     <InputLabel for="notes" value="Catatan" />
-                    <textarea id="notes" v-model="form.notes" rows="3" class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Catatan pembukaan (opsional)"></textarea>
+                    <textarea id="notes" v-model="form.notes" rows="3" class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10" placeholder="Catatan pembukaan (opsional)"></textarea>
                     <InputError class="mt-2" :message="form.errors.notes" />
                 </div>
             </template>
@@ -131,7 +131,7 @@ function submit() {
                 </div>
                 <div class="md:col-span-2">
                     <InputLabel for="notes" value="Catatan Penutupan" />
-                    <textarea id="notes" v-model="form.notes" rows="3" class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Contoh: selisih kas atau catatan lainnya"></textarea>
+                    <textarea id="notes" v-model="form.notes" rows="3" class="mt-1 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-slate-900 focus:ring-slate-900/10" placeholder="Contoh: selisih kas atau catatan lainnya"></textarea>
                     <InputError class="mt-2" :message="form.errors.notes" />
                 </div>
             </template>

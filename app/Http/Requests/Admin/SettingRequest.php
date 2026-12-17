@@ -29,8 +29,6 @@ class SettingRequest extends FormRequest
             'banks.*.bank_name' => ['required', 'string', 'max:255'],
             'banks.*.bank_account_number' => ['required', 'string', 'max:100'],
             'banks.*.bank_account_holder' => ['required', 'string', 'max:255'],
-            'qris_payload' => ['nullable', 'string', 'max:5000'],
-            'tax_percentage' => ['required', 'numeric', 'between:0,100'],
         ];
     }
 }
